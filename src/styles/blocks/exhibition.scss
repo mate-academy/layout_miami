@@ -31,7 +31,19 @@
     }
   }
 
-  &__photos--three  {
+  &__photos--three {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+
+    @include on-tablet {
+      grid-template-columns: repeat(6, 1fr);
+      row-gap: 0;
+    }
+
+    @include on-desktop {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
     .exhibition__link {
       @include on-tablet {
         grid-column: span 2;
@@ -50,6 +62,7 @@
     height: 100%;
 
     object-fit: cover;
+    object-position: left center;
 
     transition: transform $effect-duration;
 
